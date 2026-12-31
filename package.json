@@ -1,0 +1,28 @@
+{
+  "name": "deutsch-forge",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace @deutsch-forge/shared && npm run build --workspaces --if-present",
+    "typecheck": "npm run build --workspace @deutsch-forge/shared && npm run typecheck --workspaces --if-present",
+    "lint": "oxlint --type-aware",
+    "lint:fix": "oxlint --type-aware --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm run typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  }
+}
