@@ -1,0 +1,31 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model User {
+  id            Uuid               @id @onCreate(uuid(7))
+  email         String             @unique
+  name          String
+  passwordHash  String             @map("password_hash")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     temporal.UpdatedAt @map("updated_at")
+  refreshTokens RefreshToken[]
+
+  @@map("users")
+}
+
+/// One row = one signed-in device. Only the SHA-256 of the token is stored.
+/// Prisma creates the index on user_id by itself, because it is a foreign key.
+model RefreshToken {
+  id        Uuid     @id @onCreate(uuid(7))
+  userId    Uuid     @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("refresh_tokens")
+}

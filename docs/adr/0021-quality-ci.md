@@ -17,6 +17,9 @@ Oxfmt, the matching formatter, is still 0.x.
 - Linting: Oxlint with `--type-aware` (`oxlint` + `oxlint-tsgolint`), config in `.oxlintrc.json`.
 - Formatting: Prettier.
 - Tests: Vitest, Playwright from stage 2; Python: ruff + pytest.
+- API tests run over HTTP against PGlite (PostgreSQL compiled to WebAssembly, in memory) with the real
+  migrations applied. No Docker and no Neon access, so they fit ADR 0020 and need no secrets in CI.
+  Limit: PGlite runs transactions one at a time, so real lock contention is not reproduced.
 - GitHub Actions run all checks on every push.
 
 Changed on 2026-12-31 from "ESLint + Prettier": the ESLint setup was carried over from DevPraxis without

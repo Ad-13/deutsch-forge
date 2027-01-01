@@ -58,10 +58,29 @@ Requirements: Node 26 (`.nvmrc`), npm.
 
 ```bash
 npm install
-npm run check   # lint + format check + typecheck
+npm run check   # lint + format check + typecheck + tests
 ```
 
-Setup for the api, web and nlp services is added as each one lands in stage 0.
+### API
+
+```bash
+cp apps/api/.env.example apps/api/.env   # then fill it in; every variable is explained in the file
+npm run db:migrate -w @deutsch-forge/api # create the tables
+npm run db:seed -w @deutsch-forge/api    # create your user; there is no public sign-up
+npm run dev:api                          # http://localhost:3000/health
+```
+
+After changing `apps/api/src/db/contract.prisma`:
+
+```bash
+npm run db:emit -w @deutsch-forge/api
+npm run db:plan -w @deutsch-forge/api -- --name <what_changed>
+npm run db:migrate -w @deutsch-forge/api
+```
+
+The tests start their own in-memory PostgreSQL and never touch the database from `.env`.
+
+Setup for the web and nlp services is added as each one lands in stage 0.
 
 ## Decisions
 

@@ -5,7 +5,7 @@
     "correctness": "error",
     "suspicious": "warn"
   },
-  "ignorePatterns": ["**/dist/**", "**/.next/**", "services/**"],
+  "ignorePatterns": ["**/dist/**", "**/.next/**", "apps/api/migrations/**", "services/**"],
   "rules": {
     "typescript/no-floating-promises": "error",
     "typescript/no-misused-promises": "error",
